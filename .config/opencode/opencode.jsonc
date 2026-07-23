@@ -1,0 +1,101 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/kimi-k2.7-code",
+  "small_model": "opencode-go/deepseek-v4-flash",
+  // Permissions
+  "permission": {
+    "read": {
+      "*": "allow",
+
+      // .env files
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+
+      // Secrets
+      "**/secrets/**": "deny",
+      "**/appsettings.json": "deny",
+      "**/*credential*": "deny",
+      "**/*secret*": "deny",
+      "**/*token*": "deny",
+      "**/.aws/**": "deny",
+      "**/.ssh/**": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.crt": "deny"
+    },
+
+    "edit": {
+      "*": "allow",
+
+      // .env files
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+
+      // Secrets
+      "**/secrets/**": "deny",
+      "**/appsettings.json": "deny",
+      "**/*credential*": "deny",
+      "**/*secret*": "deny",
+      "**/*token*": "deny",
+      "**/.aws/**": "deny",
+      "**/.ssh/**": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.crt": "deny"
+    },
+
+    "bash": {
+      "*": "ask",
+
+      // Environment
+      "env": "deny",
+      "printenv": "deny",
+      "cat *env*": "deny",
+      "cat .env.example": "allow",
+
+      // Shell output
+      // DO NOT allow echo; let Agent respond with text directly
+      "echo*": "ask",
+
+      // File system operations
+      "pwd": "allow",
+      "ls*": "allow",
+      // DO NOT allow cat; use the Read tool for file contents
+      "cat*": "ask",
+
+      // Locate executables
+      "which*": "allow",
+      "where*": "allow",
+
+      // Git
+      "git *": "allow",
+      "git commit *": "ask",
+      "git push *": "ask",
+
+    }
+  },
+  // Ignore file watcher
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "vendor/**"
+    ]
+  },
+  "mcp": {
+    "pencil": {
+      "command": [
+        "/home/tuvix/.pencil/mcp/antigravity/out/mcp-server-linux-x64",
+        "--app",
+        "antigravity",
+        "--agent",
+        "openCodeCLI"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
+  }
+}
