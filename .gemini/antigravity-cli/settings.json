@@ -1,0 +1,19 @@
+{
+  "colorScheme": "tokyo night",
+  "model": "Gemini 3.6 Flash (Medium)",
+  "permissions": {
+    "allow": ["command(git (status|diff|log|show))", "read_url(google.com)"],
+    "deny": [
+      "command(rm -rf)",
+      "command(curl .*)",
+      "command(sudo)",
+      "write_file(.git/)",
+      "write_file(/home/user/.ssh)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  }
+}
