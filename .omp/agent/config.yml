@@ -1,0 +1,18 @@
+modelRoles: 
+  default: openai-codex/gpt-5.6-terra:high
+  smol: opencode-go/deepseek-v4-flash:high
+  plan: openai-codex/gpt-5.6-terra:max
+  slow: openai-codex/gpt-5.6-sol:xhigh
+symbolPreset: nerd
+theme: 
+  dark: dark-arctic
+setupVersion: 2
+disabledExtensions: 
+  []
+dev: 
+  autoqaConsent: granted
+composer: 
+  shape: box
+fallbackChains: 
+  default: 
+    - opencode-go/glm-5.2:high
